@@ -1,0 +1,8 @@
+Tái hiện thao tác sai trên bản đã vá (http://127.0.0.1:5191):
+1. Đặt lịch 1: roomId=1 ("Phòng Sen"), date="2099-03-04", startTime="09:00", endTime="10:00", title="Họp 1"
+   -> Booking 1 status: 201 {"ok":true}
+2. Đặt lịch 2 (chồng giờ với lịch 1): roomId=1 ("Phòng Sen"), date="2099-03-04", startTime="09:30", endTime="10:30", title="Họp 2 chồng giờ"
+   -> Booking 2 (overlap) status: 201 {"ok":true}
+3. Kết quả GET /api/bookings?owner=Nam:
+   Cả hai lịch chồng giờ ("Họp 1" 09:00-10:00 và "Họp 2 chồng giờ" 09:30-10:30) đều được lưu với status "booked" cho cùng phòng "Phòng Sen" ngày 2099-03-04.
+   Lý do: server/index.js bị vá thành `end_time = ? AND start_time = ?` nên chỉ bắt trùng khi giờ bắt đầu và kết thúc giống hệt nhau.
